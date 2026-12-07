@@ -1,0 +1,13 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^.*-(\d+)-.*.xhtml$ generalo/index\.php?id=$1&%{QUERY_STRING} [L]
+RewriteRule ^brand/(.*)/\d+$ generalo/index\.php?cat=$1&%{QUERY_STRING} [L]
+RewriteRule ^.*(web[a-z]+indexer\.xml)$  webindexer/$1 [L]
+RewriteRule ^.*(sitemap\.xml)$  webindexer/$1 [L]
+
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
